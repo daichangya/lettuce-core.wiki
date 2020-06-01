@@ -1,3 +1,5 @@
+本页列出了在其项目或产品中使用Lettuce的组织。确保按字母顺序对列表进行排序，并使列表保持最新。
+
 This page lists the organizations who use Lettuce in their projects or
 products. Make sure to sort the list alphabetically and keep the list
 up-to-date.
