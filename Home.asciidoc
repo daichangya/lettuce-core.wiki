@@ -35,6 +35,6 @@ Multiple connections are efficiently managed by the excellent https://github.com
 framework. Support for advanced Redis features such as Sentinel, Cluster, and Redis data models is included.
 
 Lettuce是可伸缩的线程安全Redis客户端，提供link:Basic-usage[synchronous],
-link:Asynchronous-Connections[asynchronous] and link:Reactive-API-%285.0%29[reactive] API。如果多个线程避免阻塞和事务操作（例如`BLPOP`和`MULTI`/），则可以共享一个连接`EXEC`。出色的https://github.com/netty/netty[netty] NIO框架可有效管理多个连接。包括对高级Redis功能的支持，例如Sentinel，Cluster和Redis数据模型。
+link:Asynchronous-Connections[asynchronous] and link:Reactive-API-%285.0%29[reactive] API。如果多个线程避免阻塞和事务操作（例如`BLPOP`和`MULTI`/），则可以共享一个连接`EXEC`。出色的 https://github.com/netty/netty[netty] NIO框架可有效管理多个连接。包括对高级Redis功能的支持，例如Sentinel，Cluster和Redis数据模型。
 
 Lettuce supports the RESP2 protocol and with this, it supports Redis 2.x up to 5.x.
