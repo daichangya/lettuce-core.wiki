@@ -1,0 +1,35 @@
+ifdef::env-github[]
+:native-transport-link: link:Native%20Transports[native transports]
+endif::[]
+
+Lettuce supports since version 3.2 Unix Domain Sockets for local Redis connections.
+
+.Connecting to Redis using RedisURI
+====
+[source,java]
+----
+RedisURI redisUri = RedisURI.Builder
+                             .socket("/tmp/redis")
+                             .withPassword("authentication")
+                             .withDatabase(2)
+                             .build();
+
+RedisClient client = RedisClient.create(redisUri);
+----
+====
+
+.Connecting to Redis using String RedisURI
+====
+[source,java]
+----
+RedisURI redisUri = RedisURI.create("redis-socket:///tmp/redis");
+RedisClient client = RedisClient.create(redisUri);
+----
+====
+
+Unix Domain Sockets are inter-process communication channels on POSIX compliant systems. They allow exchanging data between processes on the same host operating system. When using Redis, which is usually a network service, Unix Domain Sockets are usable only if connecting locally to a single instance. Redis Sentinel and Redis Cluster, maintain tables of remote or local nodes and act therefore as a registry. Unix Domain Sockets are not beneficial with Redis Sentinel and Redis Cluster.
+
+Using `RedisClusterClient` with Unix Domain Sockets would connect to the local node using a socket and open TCP connections to all the other hosts. A good example is connecting locally to a standalone or a single cluster node
+to gain performance.
+
+See {native-transport-link} for more details and limitations.
