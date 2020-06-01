@@ -1,12 +1,9 @@
-Lettuce is a scalable thread-safe Redis client providing link:Basic-usage[synchronous],
-link:Asynchronous-API[asynchronous] and link:Reactive-API-%284.0%29[reactive] APIs. Multiple threads may share one connection if they avoid blocking and transactional operations such as `BLPOP` and  `MULTI`/`EXEC`.
-Multiple connections are efficiently managed by the excellent https://github.com/netty/netty[netty] NIO
-framework. Support for advanced Redis features such as Sentinel, Cluster, and Redis data models is included.
+Lettuce是可伸缩的线程安全Redis客户端，提供[同步](Basic-usage)， [异步](Asynchronous-API)和[反应式](Reactive-API-%284.0%29) API。如果多个线程避免阻塞和事务操作（例如`BLPOP`和 `MULTI`/），则可以共享一个连接`EXEC`。出色的[netty](https://github.com/netty/netty) NIO框架可有效管理多个连接。包括对高级Redis功能的支持，例如Sentinel，Cluster和Redis数据模型。
 
-=== So, why Lettuce?
+### [](#so-why-lettuce)那么，为什么要lettuce呢？
 
-Lettuce was https://github.com/wg/lettuce[originally] written by Will Glozer as scalable and thread-safe Java Redis client. It was the most advanced client providing the greatest Redis command coverage, but the maintenance stopped somewhere mid-2013. 
+Lettuce [最初](https://github.com/wg/lettuce)由Will Glozer编写为可伸缩且线程安全的Java Redis客户端。它是提供最大Redis命令覆盖率的最先进的客户端，但维护工作于2013年中期停止。
 
-It started with a project on which I worked on. I had to integrate Redis for collecting logs during integration tests. I tried several, available clients. Every one of them had issues with unstable connections, library issues (external libraries that get in conflict with the existing project dependencies) or was just not up to date. I was experiencing connections drops in my environment; sometimes there is a lot of traffic, and sometimes the connection is idle for hours.
+它始于我从事的项目。我必须集成Redis以便在集成测试期间收集日志。我尝试了几个可用的客户端。他们每个人都有不稳定的连接问题，库问题（与现有项目依赖项冲突的外部库）或不是最新的。我的环境中出现连接断开的情况；有时流量很大，有时连接空闲了几个小时。
 
-Based on my research, Lettuce was the best choice amongst all. Lettuce provides async handling out of the box; it can reconnect inactive connections. The only problem: It’s not up to date, and the last release was one year ago. I’ve added the latest features including Sentinel and cluster support and opened a pull request, but there was no real interest in merging the changes back into Lettuce. After some controversy on this, I’ve decided to publish my fork of Lettuce. My vision for Lettuce is becoming the best Redis client available.
+根据我的研究，lettuce是其中最好的选择。Lettuce提供了异步处理功能。它可以重新连接不活动的连接。唯一的问题：它不是最新的，最新版本是一年前。我添加了包括Sentinel和群集支持在内的最新功能，并打开了请求请求，但是对将更改合并回Lettuce并没有真正的兴趣。经过一番争论之后，我决定发布我的lettuce fork。我对Lettuce的愿景是成为最好的Redis客户。
